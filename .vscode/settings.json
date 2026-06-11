@@ -1,0 +1,7 @@
+
+{
+  "python.defaultInterpreterPath": "D:\\S6\\tovo\\airflow-prestashop\\api_reviews\\venv\\Scripts\\python.exe",
+  "python.analysis.extraPaths": [
+    "D:\\S6\\tovo\\airflow-prestashop\\api_reviews\\venv\\Lib\\site-packages"
+  ]
+}

@@ -1,0 +1,8 @@
+- RESAKA MYSQL : Nisy probleme port za tamle mi-config anle izy satria lasa mifanindry amle docker, du coup ovaina 3307 ilay port an Mysql an xampp, de meme donc dans l'app prestashop
+(raha tsisy probleme dia aza kitihina, na raha mahita solution hafa de teneno ahh)
+- pyhton v: 3.10 zay vo nande ilay airflow (mikasika ilay library, jsp prq)
+-> du coup j'ai du reinstaller une autre version de pyhton satria hafa nenah de ni-creer anle dossier "venv" zay ah, fa mavesatra de nataoko  gitignore hi-telechargena ilay 'pip install airflow' mandeha
+(alternatif io fa raha mahita solution hafa nareo de teneno)
+- ilay conteneur créé am docker reo tsy aiko tsara oe iza no tena miasa fa gemini niteny oe tonga de ilay docker-compose io gettena, dia composena (mifona raha mavesatra be)
+- tokony efa mandeha reo nataoko reo fa raha misy blem de teneno ahh
+- misy oe dossier logs 
