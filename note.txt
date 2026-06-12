@@ -5,4 +5,4 @@
 (alternatif io fa raha mahita solution hafa nareo de teneno)
 - ilay conteneur créé am docker reo tsy aiko tsara oe iza no tena miasa fa gemini niteny oe tonga de ilay docker-compose io gettena, dia composena (mifona raha mavesatra be)
 - tokony efa mandeha reo nataoko reo fa raha misy blem de teneno ahh
-- misy oe dossier logs 
+- misy oe dossier logs izay amle izy fa nataoko tao am gitignore (tsy aiko na cree auto ilay izy rehefa lance ilay projet fa nataoko manuelement ny creena anio dossier io lo) 
