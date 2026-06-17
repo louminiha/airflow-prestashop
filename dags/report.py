@@ -231,7 +231,7 @@ def send_daily_report():
     msg = MIMEMultipart()
     msg["From"] = REPORT_SENDER
     msg["To"] = REPORT_RECIPIENT
-    msg["Subject"] = f"📊 Rapport PrestaShop BI — {datetime.now().strftime('%Y-%m-%d')}"
+    msg["Subject"] = f" Rapport PrestaShop BI — {datetime.now().strftime('%Y-%m-%d')}"
     msg.attach(MIMEText(html_body, "html"))
 
     for csv_name in ["fact_ventes.csv", "fact_paniers_abandonnes.csv"]:

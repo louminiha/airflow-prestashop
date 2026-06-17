@@ -74,7 +74,7 @@ try:
 
         server.login(SMTP_USER, SMTP_PASSWORD)
         print(f"[✓] Logged in as {SMTP_USER}")
-
+        print(f"[✓] Sending test email to {REPORT_RECIPIENT} ...")
         server.send_message(msg)
         print(f"[✓] Test email sent successfully to {REPORT_RECIPIENT}")
 

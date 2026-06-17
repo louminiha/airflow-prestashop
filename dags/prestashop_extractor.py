@@ -74,11 +74,13 @@ def extract_orders():
                 detailed_orders.append(
                     {
                         "id_order": order.get("id"),
+                        "id_order_detail": row.get("id"),
                         "id_cart": order.get("id_cart"),
                         "id_customer": order.get("id_customer"),
                         "date_add": order.get("date_add"),
                         "total_paid_tax_excl": order.get("total_paid_tax_excl"),
                         "id_product": row.get("product_id"),
+                        "id_product_attribute": row.get("product_attribute_id"),
                         "product_quantity": row.get("product_quantity"),
                     }
                 )
@@ -105,20 +107,25 @@ def extract_carts():
     if response.status_code == 200:
         carts_list = response.json().get("carts", [])
         detailed_carts = []
+        indice = 1
         for cart in carts_list:
             associations = cart.get("associations", {})
             cart_rows = associations.get("cart_rows", [])
             if cart_rows:
                 for row in cart_rows:
+                    indice += 1
                     detailed_carts.append(
                         {
                             "id_cart": cart.get("id"),
+                            "id_cart_row":indice,
                             "id_customer": cart.get("id_customer"),
+                            "id_product_attribute": row.get("id_product_attribute"),
                             "date_add": cart.get("date_add"),
                             "id_product": row.get("id_product"),
                             "quantity": row.get("quantity"),
                         }
                     )
+            indice += 1
         pd.DataFrame(detailed_carts).to_csv(
             "/opt/airflow/config/raw_carts.csv", index=False
         )
@@ -190,7 +197,8 @@ def extract_satisfaction_data():
         json_data = response.json()
 
         df_satisfaction = pd.DataFrame(json_data)
-
+        # on genere un pk pour le dataframe
+        df_satisfaction.insert(0, "id_review", range(1, len(df_satisfaction) + 1))
         output_dir = "/opt/airflow/config"
         os.makedirs(output_dir, exist_ok=True)
         output_path = os.path.join(output_dir, "raw_reviews.csv")
